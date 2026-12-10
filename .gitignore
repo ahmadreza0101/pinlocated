@@ -1,0 +1,15 @@
+/vendor
+/node_modules
+
+.env
+.env.example
+.phpunit.result.cache
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+.DS_Store
+Thumbs.db
+.vercel
+.env*

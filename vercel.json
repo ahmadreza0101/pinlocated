@@ -1,0 +1,36 @@
+{
+    "version": 2,
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.2",
+            "regions": ["sin1"]
+        }
+    },
+    "routes": [
+        {
+            "src": "/build/(.*)",
+            "dest": "/public/build/$1"
+        },
+        {
+            "src": "/image/(.*)",
+            "dest": "/public/image/$1"
+        },
+        {
+            "src": "/assets/(.*)",
+            "dest": "/public/assets/$1"
+        },
+        {
+            "src": "/favicon(.*)",
+            "dest": "/public/favicon$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ],
+    "build": {
+        "env": {
+            "PHP_EXTENSIONS": "bcmath,ctype,curl,dom,fileinfo,filter,hash,iconv,intl,json,mbstring,openssl,pcre,pdo,pdo_pgsql,session,tokenizer,xml,xmlwriter"
+        }
+    }
+}
