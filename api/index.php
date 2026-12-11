@@ -36,6 +36,14 @@ if (getenv('LOG_CHANNEL') === false) {
     $_SERVER['LOG_CHANNEL'] = $_ENV['LOG_CHANNEL'] = 'stderr';
 }
 
+// DEBUG SEMENTARA - hapus setelah masalah ditemukan
+if (getenv('APP_DEBUG') === false) {
+    putenv('APP_DEBUG=true');
+    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = 'true';
+}
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
 require __DIR__ . '/../vendor/autoload.php';
 
 use Illuminate\Foundation\Application;
