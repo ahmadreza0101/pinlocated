@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "echo \"No frontend build required - assets served via CDN\"",
         "dev": "vite"
     },
     "devDependencies": {

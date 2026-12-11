@@ -1,5 +1,7 @@
 {
     "version": 2,
+    "framework": null,
+    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.2",
@@ -30,7 +32,7 @@
     ],
     "build": {
         "env": {
-            "PHP_EXTENSIONS": "bcmath,ctype,curl,dom,fileinfo,filter,hash,iconv,intl,json,mbstring,openssl,pcre,pdo,pdo_pgsql,session,tokenizer,xml,xmlwriter"
+            "PHP_EXTENSIONS": "bcmath,ctype,curl,dom,fileinfo,filter,hash,iconv,intl,json,mbstring,openssl,pcre,pdo,pdo_mysql,pdo_pgsql,session,tokenizer,xml,xmlwriter"
         }
     }
 }
