@@ -31,6 +31,11 @@ if (is_dir($originalCache)) {
     }
 }
 
+if (getenv('LOG_CHANNEL') === false) {
+    putenv('LOG_CHANNEL=stderr');
+    $_SERVER['LOG_CHANNEL'] = $_ENV['LOG_CHANNEL'] = 'stderr';
+}
+
 require __DIR__ . '/../vendor/autoload.php';
 
 use Illuminate\Foundation\Application;
@@ -41,11 +46,12 @@ $app = Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function ($middleware) {})
+    ->withMiddleware(function ($middleware) {
+        $middleware->trustProxies(at: '*');
+    })
     ->withExceptions(function ($exceptions) {})
     ->create();
 
 $app->useStoragePath('/tmp/storage');
-$app->bootstrapPath('/tmp/bootstrap');
 
 $app->handleRequest(Illuminate\Http\Request::capture());
